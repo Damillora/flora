@@ -13,7 +13,7 @@ A seed for your Wine prefixes. Quickly launch your favorite Windows apps and gam
 
 ## Installation
 
-flora depends on `wine` and `winetricks`. Proton support additionally depends on `umu-launcher`, either installed as a package or a local zipapp version at `~/.local/share/flora/umu`.
+flora depends on `wine` and `winetricks`. Proton support additionally depends on `umu-launcher`, either installed as a package or a local zipapp version at `~/.local/share/flora/umu`. flora_server needs `protoc` to build.
 
 ### From releases
 
@@ -26,15 +26,15 @@ flora is built and tested against latest Rust.
 ```sh
 git clone https://github.com/Damillora/flora.git
 cd flora
-cargo install --path crates/flora_cli
+cargo install --path src/flora_cli
 ```
 
 ## Usage
 ```zsh
 # Create a Wine seed
-flora create wine windows_app
+flora seed create wine windows_app
 # Create a Proton seed
-flora create proton proton_game
+flora seed create proton proton_game
 
 # Run the installer inside a seed
 flora run windows_app ~/Documents/windows_app_installer.exe
@@ -43,7 +43,7 @@ flora tricks windows_app
 # Add an app using Start Menu entries
 flora start-menu create-app "Windows App"
 # Generate menus 
-flora generate-menu
+flora app generate-menu
 # Run an app inside a seed
 flora run -a windows_app "Windows App"
 ```
