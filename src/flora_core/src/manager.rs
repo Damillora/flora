@@ -55,7 +55,7 @@ impl FloraManager {
 
         let new_seed_location = self.seed_path(name);
 
-        debug!("Creating seed at {}", &new_seed_location.to_string_lossy());
+        debug!("Creating seed at {}", new_seed_location.to_string_lossy());
 
         let new_toml = toml::to_string(new_seed).map_err(FloraError::from)?;
 
@@ -73,7 +73,7 @@ impl FloraManager {
 
         let seed_location = self.seed_path(name);
 
-        debug!("Updating seed at {}", &seed_location.to_string_lossy());
+        debug!("Updating seed at {}", seed_location.to_string_lossy());
 
         let seed_toml = toml::to_string(seed)?;
 
@@ -125,7 +125,7 @@ impl FloraManager {
 
         let seed_location = self.seed_path(name);
 
-        debug!("Deleting seed at {}", &seed_location.to_string_lossy());
+        debug!("Deleting seed at {}", seed_location.to_string_lossy());
 
         fs::remove_file(&seed_location)?;
 

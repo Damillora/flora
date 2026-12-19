@@ -79,7 +79,7 @@ impl<'a> FloraWineRunner<'a> {
                 PathBuf::from("/usr")
             }
         };
-        debug!("Wine dir: {}", &wine_runtime.to_string_lossy());
+        debug!("Wine dir: {}", wine_runtime.to_string_lossy());
 
         if !fs::exists(&wine_runtime)? {
             return Err(FloraError::MissingRunner(wine_runtime));
@@ -266,7 +266,7 @@ impl<'a> FloraRunner for FloraWineRunner<'a> {
             icon_name = flora_icon::get_icon_name_from_path(&location)?;
         } else if let FloraLink::WindowsIco(ico_path) = exe_find {
             let windows_ico_path = winepath::windows_to_unix(&self.prefix, &ico_path);
-            debug!("We got icon from {}", &windows_ico_path.to_string_lossy());
+            debug!("We got icon from {}", windows_ico_path.to_string_lossy());
 
             flora_icon::extract_icon_from_ico(&icon_path, &PathBuf::from(&windows_ico_path))?;
             icon_name = String::from(icon_path.to_string_lossy())

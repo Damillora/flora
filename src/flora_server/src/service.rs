@@ -3,7 +3,6 @@ use flora_core::{
     manager::FloraManager,
     seed::{FloraProtonSeed, FloraSeed, FloraSeedApp, FloraSeedType, FloraWineSeed},
 };
-use tokio::fs::File;
 use tonic::{Request, Response, Status};
 
 use crate::proto::{
@@ -92,7 +91,7 @@ impl FloraManagerService for FloraManagerServiceImpl {
                 FloraSeedType::Proton(_) => String::from("proton"),
                 FloraSeedType::None => String::from("none"),
             },
-            launcher_command: seed.settings.clone().map(|s| s.launcher_command).flatten(),
+            launcher_command: seed.settings.clone().and_then(|s| s.launcher_command),
             apps: seed
                 .get_apps()
                 .iter()
@@ -179,7 +178,7 @@ impl FloraManagerService for FloraManagerServiceImpl {
                     ),
                     _ => unimplemented!(),
                 };
-                let launcher_command = seed.settings.clone().map(|e| e.launcher_command).flatten();
+                let launcher_command = seed.settings.clone().and_then(|e| e.launcher_command);
                 let apps: Vec<_> = seed
                     .get_apps()
                     .iter()
@@ -199,13 +198,13 @@ impl FloraManagerService for FloraManagerServiceImpl {
                 Ok(ListSeedItem {
                     seed_name: e.seed_name.clone(),
                     seed_type: e.seed_type.clone(),
-                    prefix: prefix,
-                    runtime: runtime,
-                    game_id: game_id,
-                    game_store: game_store,
-                    launcher_command: launcher_command,
-                    apps: apps,
-                    env: env,
+                    prefix,
+                    runtime,
+                    game_id,
+                    game_store,
+                    launcher_command,
+                    apps,
+                    env,
                 })
             })
             .collect();
